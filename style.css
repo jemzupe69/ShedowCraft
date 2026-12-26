@@ -213,3 +213,54 @@ svg{display:block}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* Dopieszczony blok Minecraft w sekcji hero */
+.hero-art .cube{
+  width:116px;height:112px;margin:auto;position:relative;
+  transform:translateY(2px) rotate(-5deg);
+  filter:drop-shadow(0 17px 15px #0009);
+  transition:transform .35s ease,filter .35s ease;
+}
+.hero-art:hover .cube{
+  transform:translateY(-5px) rotate(-2deg) scale(1.045);
+  filter:drop-shadow(0 23px 19px #000a);
+}
+.hero-art .cube i,
+.hero-art .cube b,
+.hero-art .cube em{
+  position:absolute;display:block;font-style:normal;
+}
+.hero-art .cube i{
+  z-index:3;left:8px;top:0;width:100px;height:57px;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  border:0;
+  background:
+    radial-gradient(ellipse at 28% 35%,#b5ef72 0 5%,transparent 6%),
+    radial-gradient(ellipse at 70% 55%,#5a9f37 0 6%,transparent 7%),
+    radial-gradient(ellipse at 45% 72%,#83c84d 0 5%,transparent 6%),
+    repeating-linear-gradient(35deg,transparent 0 9px,#ffffff12 10px 11px),
+    linear-gradient(145deg,#b2ed68 0%,#6dbb42 48%,#438b35 100%);
+  box-shadow:inset 0 0 0 4px #315d2e;
+}
+.hero-art .cube b{
+  z-index:2;left:8px;top:28px;width:50px;height:72px;
+  clip-path:polygon(0 0,100% 39%,100% 100%,0 61%);
+  border:0;
+  background:
+    linear-gradient(to bottom,#5f9e3d 0 17%,transparent 17%),
+    repeating-linear-gradient(0deg,transparent 0 13px,#ffffff0b 14px 15px),
+    linear-gradient(90deg,#80502f,#a66c3e);
+}
+.hero-art .cube em{
+  z-index:1;left:58px;top:28px;width:50px;height:72px;
+  clip-path:polygon(0 39%,100% 0,100% 61%,0 100%);
+  border:0;
+  background:
+    linear-gradient(to bottom,#4e8835 0 17%,transparent 17%),
+    repeating-linear-gradient(0deg,transparent 0 13px,#ffffff0b 14px 15px),
+    linear-gradient(90deg,#9a6339,#603d29);
+}
+@media(max-width:520px){
+  .hero-art .cube{transform:scale(.9) rotate(-5deg)}
+  .hero-art:hover .cube{transform:translateY(-4px) scale(.94) rotate(-2deg)}
+}
