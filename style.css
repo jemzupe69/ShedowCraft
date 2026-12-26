@@ -272,3 +272,22 @@ svg{display:block}
 .hero-art .cube em{
   transform:none;
 }
+
+
+/* Fioletowe, magiczne boki zamiast brązowej ziemi */
+.hero-art .cube b{
+  background:
+    linear-gradient(145deg,transparent 0 42%,#d7a8ff35 43% 45%,transparent 46%),
+    radial-gradient(ellipse at 28% 65%,#c18aff 0 3%,transparent 4%),
+    repeating-linear-gradient(0deg,transparent 0 13px,#d8b5ff12 14px 15px),
+    linear-gradient(110deg,#39205f 0%,#7041a0 48%,#28183f 100%);
+  box-shadow:inset 4px 0 10px #c18aff22,inset 0 0 0 2px #a66cff55;
+}
+.hero-art .cube em{
+  background:
+    linear-gradient(35deg,transparent 0 35%,#f2b5ff35 36% 38%,transparent 39%),
+    radial-gradient(ellipse at 72% 45%,#e49bff 0 3%,transparent 4%),
+    repeating-linear-gradient(0deg,transparent 0 13px,#d8b5ff12 14px 15px),
+    linear-gradient(110deg,#7041a0 0%,#45236e 55%,#211333 100%);
+  box-shadow:inset -4px 0 12px #d879ff22,inset 0 0 0 2px #a66cff55;
+}
