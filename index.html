@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090810">
+  <meta name="description" content="ShedowCraft — darmowe pliki, skrypty, mody, pluginy i konfiguracje Minecraft od ShadowByte Studio.">
+  <title>ShedowCraft | ShadowByte Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ShedowCraft — strona główna">
+      <span class="brand-mark">S</span><span class="brand-copy"><strong>SHEDOW<span>CRAFT</span></strong><small>BY SHADOWBYTE STUDIO</small></span>
+    </a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Otwórz menu">☰</button>
+    <nav id="mainNav">
+      <a class="nav-link active" href="#home">Start</a>
+      <a class="nav-link" href="#files">Pliki</a>
+      <a class="nav-link" href="#orders">Zamówienia</a>
+      <a class="nav-link" href="#about">O projekcie</a>
+    </nav>
+    <a class="discord-button" id="discordTop" href="#" target="_blank" rel="noopener">Discord <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> CENTRUM ZASOBÓW MINECRAFT</div>
+        <h1>Twórz więcej.<br><span>Pobieraj mądrzej.</span></h1>
+        <p class="hero-lead">Gotowe skrypty, konfiguracje, mody i przydatne pliki do Minecrafta. Pobieraj bezpłatne zasoby albo zamów coś przygotowanego specjalnie dla Ciebie.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#files">Przeglądaj pliki <span>↓</span></a>
+          <a class="button button-secondary" id="discordHero" href="#" target="_blank" rel="noopener">Złóż zamówienie <span>↗</span></a>
+        </div>
+        <div class="hero-note"><span class="note-dot"></span> Darmowe materiały • Zamówienia przez Discord</div>
+      </div>
+      <div class="hero-art" aria-label="Kafelek z oznaczeniem ShedowCraft">
+        <div class="art-glow"></div><div class="art-card">
+          <div class="art-top"><span>SHADOWBYTE STUDIO</span><span class="art-status">RESOURCE HUB</span></div>
+          <div class="pixel-cube"><i></i><b></b><em></em></div>
+          <div class="art-name">Shedow<span>Craft</span></div>
+          <div class="art-bottom"><span>FILES &amp; TOOLS</span><span>01 / 2026</span></div>
+        </div>
+        <div class="floating-tag tag-one">.SK <small>SKRIPT</small></div>
+        <div class="floating-tag tag-two">.YML <small>CONFIG</small></div>
+      </div>
+    </section>
+
+    <section class="stats section-wrap">
+      <div><strong>FREE</strong><span>Darmowe pliki</span></div>
+      <div><strong>MC</strong><span>Materiały Minecraft</span></div>
+      <div><strong>CUSTOM</strong><span>Projekty na zamówienie</span></div>
+    </section>
+
+    <section class="section-wrap files-section" id="files">
+      <div class="section-heading">
+        <div><div class="eyebrow">BIBLIOTEKA</div><h2>Znajdź swój <span>plik.</span></h2><p>Przeglądaj zasoby i pobieraj te, których potrzebujesz.</p></div>
+        <div class="file-count" id="fileCount">Ładowanie plików…</div>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Szukaj plików, tagów, wersji…" autocomplete="off"></label>
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="all">Wszystkie</button>
+          <button class="filter" data-category="skrypt">Skrypty</button>
+          <button class="filter" data-category="plugin">Pluginy</button>
+          <button class="filter" data-category="mod">Mody</button>
+          <button class="filter" data-category="konfiguracja">Konfiguracje</button>
+          <button class="filter" data-category="inne">Inne</button>
+        </div>
+      </div>
+      <div class="file-grid" id="fileGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>Nie znaleziono plików</h3><p>Zmień wyszukiwaną frazę lub kategorię.</p></div>
+    </section>
+
+    <section class="order-section" id="orders">
+      <div class="order-inner section-wrap">
+        <div class="order-symbol">✦</div>
+        <div class="order-copy"><div class="eyebrow">MASZ WŁASNY POMYSŁ?</div><h2>Potrzebujesz czegoś <span>specjalnego?</span></h2><p>Skrypt, konfiguracja, plugin, plik TXT albo inny projekt? Opisz, czego potrzebujesz, na naszym Discordzie. Ustalimy szczegóły i możliwość realizacji.</p></div>
+        <a class="button button-primary order-button" id="discordOrder" href="#" target="_blank" rel="noopener">Przejdź na Discord <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="about-section section-wrap" id="about">
+      <div><div class="eyebrow">O SHEDOWCRAFT</div><h2>Prosto. Przydatnie. <span>Po minecraftowemu.</span></h2></div>
+      <p>ShedowCraft to miejsce z zasobami dla społeczności Minecraft. Publikujemy gotowe materiały do pobrania i rozwijamy projekty na indywidualne zamówienie. Projekt należy do ShadowByte Studio.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">S</span><span class="brand-copy"><strong>SHEDOW<span>CRAFT</span></strong><small>BY SHADOWBYTE STUDIO</small></span></a>
+    <span>© <span id="year"></span> ShadowByte Studio. Wszystkie prawa zastrzeżone.</span>
+    <a id="discordFooter" href="#" target="_blank" rel="noopener">Nasz Discord ↗</a>
+  </footer>
+</body>
+</html>
