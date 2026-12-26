@@ -1,0 +1,6 @@
+# ShedowCraft - przykladowy skrypt powitalny
+# Wymaga pluginu Skript.
+# Umiesc plik w folderze plugins/Skript/scripts/
+
+on join:
+    send "&8[&5ShedowCraft&8] &dWitaj &f%player%&d na serwerze!" to player
