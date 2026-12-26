@@ -1,68 +1,14 @@
-const resources = [
-  {
-    title: "Przykładowy skrypt powitalny",
-    description: "Prosty skrypt Skript wyświetlający wiadomość powitalną po wejściu gracza na serwer.",
-    category: "skrypt",
-    extension: ".sk",
-    version: "Skript",
-    tags: ["Powitanie", "Początkujący"],
-    file: "downloads/przykladowy-skrypt.sk"
-  }
-];
-
-const grid = document.getElementById("fileGrid");
-const empty = document.getElementById("emptyState");
-const count = document.getElementById("fileCount");
-const search = document.getElementById("searchInput");
-let selectedCategory = "all";
-
-function renderResources() {
-  const term = search.value.trim().toLocaleLowerCase("pl");
-  const filtered = resources.filter(item => {
-    const matchesCategory = selectedCategory === "all" || item.category === selectedCategory;
-    const searchable = [item.title, item.description, item.extension, item.version, ...item.tags].join(" ").toLocaleLowerCase("pl");
-    return matchesCategory && searchable.includes(term);
-  });
-
-  count.textContent = filtered.length === 1 ? "1 plik" : filtered.length + " plików";
-  grid.innerHTML = filtered.map(item => `
-    <article class="file-card">
-      <div class="card-top"><div class="file-type">${escapeHtml(item.extension)}</div><span class="free-label">DARMOWE</span></div>
-      <h3>${escapeHtml(item.title)}</h3>
-      <p>${escapeHtml(item.description)}</p>
-      <div class="card-meta"><span class="tag">${escapeHtml(item.version)}</span>${item.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}</div>
-      <a class="download-link" href="${encodeURI(item.file)}" download><span>Pobierz plik</span><span>↓</span></a>
-    </article>`).join("");
-
-  empty.hidden = filtered.length !== 0;
-  grid.hidden = filtered.length === 0;
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-}
-
-search.addEventListener("input", renderResources);
-document.getElementById("filters").addEventListener("click", event => {
-  const button = event.target.closest("button[data-category]");
-  if (!button) return;
-  selectedCategory = button.dataset.category;
-  document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === button));
-  renderResources();
-});
-
-const invite = window.SHEDOWCRAFT_CONFIG?.discordInvite || "#";
-["discordTop", "discordHero", "discordOrder", "discordFooter"].forEach(id => {
-  const link = document.getElementById(id);
-  if (link) link.href = invite;
-});
-
-document.getElementById("mobileMenu").addEventListener("click", () => {
-  document.getElementById("mainNav").classList.toggle("open");
-});
-document.querySelectorAll(".nav-link").forEach(link => link.addEventListener("click", () => {
-  document.getElementById("mainNav").classList.remove("open");
-  document.querySelectorAll(".nav-link").forEach(item => item.classList.toggle("active", item === link));
-}));
-document.getElementById("year").textContent = new Date().getFullYear();
-renderResources();
+const resources=[{title:"Przykładowy skrypt powitalny",description:"Prosty skrypt Skript wyświetlający wiadomość powitalną po wejściu gracza na serwer.",category:"skrypt",extension:".SK",version:"Skript",tags:["Powitanie","Początkujący"],file:"downloads/przykladowy-skrypt.sk"}];
+const grid=document.getElementById("fileGrid"),empty=document.getElementById("emptyState"),count=document.getElementById("fileCount"),search=document.getElementById("searchInput"),filters=document.getElementById("filters");let selectedCategory="all";
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function icon(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg>';}
+function updateCounts(){document.querySelectorAll("[data-filter-count]").forEach(el=>{const c=el.dataset.filterCount;el.textContent=c==="all"?resources.length:resources.filter(x=>x.category===c).length;});}
+function renderResources(){const term=search.value.trim().toLocaleLowerCase("pl");const found=resources.filter(x=>(selectedCategory==="all"||x.category===selectedCategory)&&[x.title,x.description,x.extension,x.version,...x.tags].join(" ").toLocaleLowerCase("pl").includes(term));count.textContent=found.length===1?"1 zasób":found.length+" zasobów";grid.innerHTML=found.map(x=>'<article class="file-card"><div class="card-top"><div class="file-type">'+escapeHtml(x.extension)+'</div><span class="free-label">DARMOWE</span></div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml(x.description)+'</p><div class="card-meta"><span class="tag">'+escapeHtml(x.version)+'</span>'+x.tags.map(t=>'<span class="tag">'+escapeHtml(t)+'</span>').join("")+'</div><a class="download-link" href="'+encodeURI(x.file)+'" download><span>Pobierz plik</span>'+icon()+'</a></article>').join("");empty.hidden=found.length!==0;grid.hidden=found.length===0;}
+const invite=window.SHEDOWCRAFT_CONFIG?.discordInvite||"#";["discordTop","discordHero","discordOrder","discordFooter"].forEach(id=>{const a=document.getElementById(id);if(a)a.href=invite;});
+search.addEventListener("input",renderResources);filters.addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;selectedCategory=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderResources();});
+document.getElementById("clearFilters").addEventListener("click",()=>{selectedCategory="all";search.value="";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.category==="all"));renderResources();});
+const menu=document.getElementById("mobileMenu"),nav=document.getElementById("mainNav");menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Zamknij menu":"Otwórz menu");});
+document.querySelectorAll(".nav-link").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x===a));}));
+document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==search&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();search.focus();}if(e.key==="Escape"){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");search.blur();}});
+if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const a=document.querySelector('.nav-link[href="#'+entry.target.id+'"]');if(a)document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x===a));}}),{rootMargin:"-35% 0px -55% 0px"});document.querySelectorAll("main section[id]").forEach(s=>observer.observe(s));}
+document.getElementById("year").textContent=new Date().getFullYear();updateCounts();renderResources();
