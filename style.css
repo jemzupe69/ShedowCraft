@@ -264,3 +264,11 @@ svg{display:block}
   .hero-art .cube{transform:scale(.9) rotate(-5deg)}
   .hero-art:hover .cube{transform:translateY(-4px) scale(.94) rotate(-2deg)}
 }
+
+
+/* Naprawa geometrii ścian bloku trawy — usuwa stare transformacje izometryczne */
+.hero-art .cube i,
+.hero-art .cube b,
+.hero-art .cube em{
+  transform:none;
+}
